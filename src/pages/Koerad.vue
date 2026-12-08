@@ -2,6 +2,7 @@
 import axios from 'axios';
 import { ref, onMounted } from 'vue';
 import Message from '../components/Message.vue';
+import DogCard from '../components/DogCard.vue';
 
 let images = ref([]);
 let loading = ref(false);
@@ -33,7 +34,7 @@ async function getDogs(url) {
 
     <div v-else class="columns is-multiline">
         <div class="column is-4" v-for="image in images" :key="image">
-            <img :src="image">
+            <DogCard :image="image" breed="husky"></DogCard>
         </div>
     </div>
 </template>
